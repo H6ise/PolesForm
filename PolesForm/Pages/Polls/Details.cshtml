@@ -1,0 +1,73 @@
+@page "{id:int}"
+@model PolesForm.Pages.Polls.DetailsModel
+@{
+    ViewData["Title"] = Model.Poll?.Title ?? "Poll Details";
+}
+
+@if (Model.Poll != null)
+{
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h1>@Model.Poll.Title</h1>
+                <p class="lead text-muted">@Model.Poll.Description</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a class="btn btn-secondary" asp-page="/Polls/Index">Back to Polls</a>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <p>
+                        <strong>Created by:</strong> @Model.Poll.Creator?.UserName<br />
+                        <strong>Created:</strong> @Model.Poll.CreatedAt:g<br />
+                        <strong>Ends:</strong> @Model.Poll.EndDate:g<br />
+                        <strong>Total Votes:</strong> @(Model.Poll.Votes?.Count ?? 0)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Questions != null && Model.Questions.Any())
+        {
+            @foreach (var question in Model.Questions)
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">@question.Text</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (question.Answers != null)
+                        {
+                            @foreach (var answer in question.Answers.OrderBy(a => a.DisplayOrder))
+                            {
+                                var voteCount = Model.AnswerVoteCounts.ContainsKey(answer.Id) 
+                                    ? Model.AnswerVoteCounts[answer.Id] 
+                                    : 0;
+                                var percentage = (Model.Poll.Votes?.Count ?? 0) > 0 
+                                    ? (voteCount * 100 / (Model.Poll.Votes?.Count ?? 1)) 
+                                    : 0;
+
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <label class="form-label">@answer.Text</label>
+                                        <span class="badge bg-primary">@voteCount votes (@percentage%)</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: @percentage%"></div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Poll not found.</div>
+}

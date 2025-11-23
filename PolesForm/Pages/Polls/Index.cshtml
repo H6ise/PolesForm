@@ -1,0 +1,56 @@
+@page
+@model PolesForm.Pages.Polls.IndexModel
+@{
+    ViewData["Title"] = "Active Polls";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Active Polls</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a class="btn btn-primary" asp-page="/Polls/Create">Create New Poll</a>
+        </div>
+    </div>
+
+    @if (Model.Polls.Any())
+    {
+        <div class="row">
+            @foreach (var poll in Model.Polls)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@poll.Title</h5>
+                            <p class="card-text">@poll.Description</p>
+                            <p class="text-muted small">
+                                Created by: <strong>@poll.Creator?.UserName</strong>
+                                <br />
+                                Ends: <strong>@poll.EndDate:g</strong>
+                            </p>
+                            <p class="text-info small">
+                                Questions: @(poll.Questions?.Count ?? 0) | 
+                                Votes: @(poll.Votes?.Count ?? 0)
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <a class="btn btn-sm btn-info" asp-page="/Polls/Details" asp-route-id="@poll.Id">View Poll</a>
+                            @if (User.Identity?.IsAuthenticated ?? false)
+                            {
+                                <a class="btn btn-sm btn-warning" asp-page="/Polls/Edit" asp-route-id="@poll.Id">Edit</a>
+                                <a class="btn btn-sm btn-danger" asp-page="/Polls/Delete" asp-route-id="@poll.Id">Delete</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <p>No active polls available. <a asp-page="/Polls/Create">Create one now!</a></p>
+        </div>
+    }
+</div>

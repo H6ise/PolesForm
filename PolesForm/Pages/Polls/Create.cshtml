@@ -1,0 +1,74 @@
+@page
+@model PolesForm.Pages.Polls.CreateModel
+@{
+    ViewData["Title"] = "Create New Poll";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Create New Poll</h1>
+            <hr />
+
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Poll.Title" class="form-label">Poll Title</label>
+                    <input asp-for="Poll.Title" class="form-control" />
+                    <span asp-validation-for="Poll.Title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Poll.Description" class="form-label">Description</label>
+                    <textarea asp-for="Poll.Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Poll.Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Poll.StartDate" class="form-label">Start Date</label>
+                        <input asp-for="Poll.StartDate" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="Poll.StartDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Poll.EndDate" class="form-label">End Date</label>
+                        <input asp-for="Poll.EndDate" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="Poll.EndDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input asp-for="Poll.AllowAnonymous" type="checkbox" class="form-check-input" />
+                        <label asp-for="Poll.AllowAnonymous" class="form-check-label">Allow Anonymous Votes</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input asp-for="Poll.AllowMultipleAnswers" type="checkbox" class="form-check-input" />
+                        <label asp-for="Poll.AllowMultipleAnswers" class="form-check-label">Allow Multiple Answers</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input asp-for="Poll.IsActive" type="checkbox" class="form-check-input" checked />
+                        <label asp-for="Poll.IsActive" class="form-check-label">Active</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <a class="btn btn-secondary" asp-page="/Polls/Index">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Create Poll</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
